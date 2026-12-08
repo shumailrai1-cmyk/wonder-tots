@@ -1,0 +1,554 @@
+[
+ {
+  "title": "Bobo Shares the Berries",
+  "lesson": "Sharing makes everyone happier.",
+  "characters": [
+   {
+    "id": "bobo",
+    "name": "Bobo",
+    "species": "bear",
+    "color": "#B5703A",
+    "voice": "child_a"
+   },
+   {
+    "id": "pip",
+    "name": "Pip",
+    "species": "bunny",
+    "color": "#F2E6D8",
+    "voice": "child_b"
+   }
+  ],
+  "scenes": [
+   {
+    "setting": "meadow",
+    "lines": [
+     {
+      "speaker": "narrator",
+      "text": "One sunny morning, Bobo the bear found a bush full of berries.",
+      "emotion": "happy",
+      "action": "none"
+     },
+     {
+      "speaker": "bobo",
+      "text": "Wow! So many yummy berries, and they are all mine!",
+      "emotion": "happy",
+      "action": "jump"
+     },
+     {
+      "speaker": "pip",
+      "text": "Hello, Bobo! Those berries look so good.",
+      "emotion": "happy",
+      "action": "wave"
+     }
+    ]
+   },
+   {
+    "setting": "forest",
+    "lines": [
+     {
+      "speaker": "narrator",
+      "text": "Bobo ate one berry, then two, then three. But his tummy felt funny.",
+      "emotion": "calm",
+      "action": "none"
+     },
+     {
+      "speaker": "pip",
+      "text": "My tummy is rumbling. I have not eaten all day.",
+      "emotion": "sad",
+      "action": "none"
+     },
+     {
+      "speaker": "bobo",
+      "text": "Oh no! Pip is hungry, and I have too many berries.",
+      "emotion": "surprised",
+      "action": "none"
+     }
+    ]
+   },
+   {
+    "setting": "meadow",
+    "lines": [
+     {
+      "speaker": "bobo",
+      "text": "Pip, come and have some berries with me!",
+      "emotion": "happy",
+      "action": "wave"
+     },
+     {
+      "speaker": "pip",
+      "text": "Really? Thank you, Bobo! You are the best friend ever!",
+      "emotion": "happy",
+      "action": "jump"
+     },
+     {
+      "speaker": "bobo",
+      "text": "Now my tummy feels warm and happy inside.",
+      "emotion": "happy",
+      "action": "none"
+     },
+     {
+      "speaker": "narrator",
+      "text": "And that is why sharing makes everyone happier. The end!",
+      "emotion": "happy",
+      "action": "none"
+     }
+    ]
+   }
+  ],
+  "youtube": {
+   "description": "Bobo the bear finds a bush full of berries and learns why sharing with a friend feels so good. A gentle story about kindness for little ones.",
+   "tags": [
+    "sharing",
+    "kindness",
+    "bear",
+    "bunny",
+    "kids story",
+    "friendship",
+    "preschool"
+   ]
+  }
+ },
+ {
+  "title": "Mimi and the Messy Room",
+  "lesson": "Tidying up together is quick and fun.",
+  "characters": [
+   {
+    "id": "mimi",
+    "name": "Mimi",
+    "species": "cat",
+    "color": "#E8A23B",
+    "voice": "child_a"
+   },
+   {
+    "id": "finn",
+    "name": "Finn",
+    "species": "fox",
+    "color": "#D2561E",
+    "voice": "child_b"
+   }
+  ],
+  "scenes": [
+   {
+    "setting": "village",
+    "lines": [
+     {
+      "speaker": "narrator",
+      "text": "Mimi the cat loved to play, but she never put her toys away.",
+      "emotion": "calm",
+      "action": "none"
+     },
+     {
+      "speaker": "finn",
+      "text": "Hi, Mimi! Can we play with your blocks today?",
+      "emotion": "happy",
+      "action": "wave"
+     },
+     {
+      "speaker": "mimi",
+      "text": "Yes! But I cannot find them. My room is so messy.",
+      "emotion": "sad",
+      "action": "none"
+     },
+     {
+      "speaker": "finn",
+      "text": "Let us tidy up together. Many paws make light work!",
+      "emotion": "happy",
+      "action": "jump"
+     }
+    ]
+   },
+   {
+    "setting": "village",
+    "lines": [
+     {
+      "speaker": "narrator",
+      "text": "Mimi put the books on the shelf. Finn put the cars in the box.",
+      "emotion": "calm",
+      "action": "none"
+     },
+     {
+      "speaker": "mimi",
+      "text": "Look! I found my red ball under the bed!",
+      "emotion": "surprised",
+      "action": "jump"
+     },
+     {
+      "speaker": "mimi",
+      "text": "That was quick. Cleaning is more fun with a friend.",
+      "emotion": "happy",
+      "action": "none"
+     }
+    ]
+   },
+   {
+    "setting": "meadow",
+    "lines": [
+     {
+      "speaker": "finn",
+      "text": "Now we can build the tallest tower ever!",
+      "emotion": "happy",
+      "action": "jump"
+     },
+     {
+      "speaker": "narrator",
+      "text": "When we tidy up together, it is quick and fun. The end!",
+      "emotion": "happy",
+      "action": "none"
+     }
+    ]
+   }
+  ],
+  "youtube": {
+   "description": "Mimi the cat and Finn the fox tidy up a messy room together and discover that cleaning is quicker and more fun with a friend.",
+   "tags": [
+    "tidy up",
+    "cleaning",
+    "cat",
+    "fox",
+    "kids story",
+    "good habits",
+    "preschool"
+   ]
+  }
+ },
+ {
+  "title": "Pip Says Sorry",
+  "lesson": "Saying sorry helps friends feel better.",
+  "characters": [
+   {
+    "id": "pip",
+    "name": "Pip",
+    "species": "bunny",
+    "color": "#C9B8E8",
+    "voice": "child_b"
+   },
+   {
+    "id": "bobo",
+    "name": "Bobo",
+    "species": "bear",
+    "color": "#8A5A2B",
+    "voice": "child_a"
+   }
+  ],
+  "scenes": [
+   {
+    "setting": "beach",
+    "lines": [
+     {
+      "speaker": "narrator",
+      "text": "Bobo built a big sandcastle at the beach. It had four tall towers.",
+      "emotion": "happy",
+      "action": "none"
+     },
+     {
+      "speaker": "pip",
+      "text": "Whee! I love to run and jump!",
+      "emotion": "happy",
+      "action": "jump"
+     },
+     {
+      "speaker": "bobo",
+      "text": "Oh no! My sandcastle fell down!",
+      "emotion": "sad",
+      "action": "none"
+     },
+     {
+      "speaker": "pip",
+      "text": "Oops. I did not mean to, but it was me.",
+      "emotion": "sad",
+      "action": "none"
+     }
+    ]
+   },
+   {
+    "setting": "beach",
+    "lines": [
+     {
+      "speaker": "narrator",
+      "text": "Pip felt a wobbly feeling in her tummy. She knew what to do.",
+      "emotion": "calm",
+      "action": "none"
+     },
+     {
+      "speaker": "pip",
+      "text": "Bobo, I am very sorry I broke your sandcastle.",
+      "emotion": "sad",
+      "action": "none"
+     },
+     {
+      "speaker": "bobo",
+      "text": "Thank you for saying sorry, Pip. I feel better now.",
+      "emotion": "happy",
+      "action": "none"
+     },
+     {
+      "speaker": "pip",
+      "text": "Can I help you build a new one?",
+      "emotion": "happy",
+      "action": "wave"
+     }
+    ]
+   },
+   {
+    "setting": "beach",
+    "lines": [
+     {
+      "speaker": "bobo",
+      "text": "Yes please! This one will be even bigger!",
+      "emotion": "happy",
+      "action": "jump"
+     },
+     {
+      "speaker": "pip",
+      "text": "I will carry the buckets of sand.",
+      "emotion": "happy",
+      "action": "none"
+     },
+     {
+      "speaker": "narrator",
+      "text": "Saying sorry helps friends feel better. The end!",
+      "emotion": "happy",
+      "action": "none"
+     }
+    ]
+   }
+  ],
+  "youtube": {
+   "description": "Pip the bunny accidentally knocks over Bobo's sandcastle and learns how saying sorry helps friends feel better.",
+   "tags": [
+    "saying sorry",
+    "apology",
+    "bunny",
+    "bear",
+    "beach",
+    "kids story",
+    "preschool"
+   ]
+  }
+ },
+ {
+  "title": "Bobo Counts the Apples",
+  "lesson": "Counting is fun when we do it together.",
+  "category": "numbers",
+  "characters": [
+   "bobo",
+   "pip"
+  ],
+  "scenes": [
+   {
+    "title": "Apple Tree",
+    "setting": "meadow",
+    "present": [
+     "bobo",
+     "pip"
+    ],
+    "props": [
+     {
+      "type": "apple",
+      "count": 3
+     }
+    ],
+    "lines": [
+     {
+      "speaker": "narrator",
+      "text": "Bobo and Pip found a basket of shiny red apples.",
+      "emotion": "happy",
+      "action": "none"
+     },
+     {
+      "speaker": "pip",
+      "text": "Bobo, how many apples do you see?",
+      "emotion": "surprised",
+      "action": "jump"
+     },
+     {
+      "speaker": "bobo",
+      "text": "Let me count! One, two, three!",
+      "emotion": "happy",
+      "action": "none",
+      "card": "3"
+     },
+     {
+      "speaker": "pip",
+      "text": "Three apples! Hop-hop hooray!",
+      "emotion": "happy",
+      "action": "jump"
+     }
+    ]
+   },
+   {
+    "title": "More Apples",
+    "setting": "meadow",
+    "present": [
+     "bobo",
+     "pip"
+    ],
+    "props": [
+     {
+      "type": "apple",
+      "count": 5
+     }
+    ],
+    "lines": [
+     {
+      "speaker": "bobo",
+      "text": "Oh, berry bumps! Now there are even more!",
+      "emotion": "surprised",
+      "action": "none"
+     },
+     {
+      "speaker": "pip",
+      "text": "Count with me. One, two, three, four, five!",
+      "emotion": "happy",
+      "action": "wave",
+      "card": "5"
+     },
+     {
+      "speaker": "bobo",
+      "text": "Five juicy apples. My tummy is rumbling!",
+      "emotion": "happy",
+      "action": "none"
+     },
+     {
+      "speaker": "pip",
+      "text": "Let us share them, one for you and one for me.",
+      "emotion": "happy",
+      "action": "none"
+     },
+     {
+      "speaker": "narrator",
+      "text": "Counting is fun when we do it together. The end!",
+      "emotion": "happy",
+      "action": "none"
+     }
+    ]
+   }
+  ],
+  "youtube": {
+   "description": "Bobo the bear and Pip the bunny count shiny red apples from one to five. A gentle counting lesson for little ones.",
+   "tags": [
+    "counting",
+    "numbers for kids",
+    "learn to count",
+    "apples",
+    "preschool"
+   ]
+  }
+ },
+ {
+  "title": "Mimi and the Rainbow Blocks",
+  "lesson": "Colours are everywhere when we look.",
+  "category": "colours",
+  "characters": [
+   "mimi",
+   "finn"
+  ],
+  "scenes": [
+   {
+    "title": "Block Pile",
+    "setting": "village",
+    "present": [
+     "mimi",
+     "finn"
+    ],
+    "props": [
+     {
+      "type": "block",
+      "count": 1,
+      "color": "#E63946"
+     },
+     {
+      "type": "block",
+      "count": 1,
+      "color": "#3A86FF"
+     },
+     {
+      "type": "block",
+      "count": 1,
+      "color": "#FFD23F"
+     }
+    ],
+    "lines": [
+     {
+      "speaker": "narrator",
+      "text": "Mimi and Finn found three colourful blocks in the village.",
+      "emotion": "happy",
+      "action": "none"
+     },
+     {
+      "speaker": "finn",
+      "text": "Mimi, can you name these colours? Fox-tastic game!",
+      "emotion": "happy",
+      "action": "jump"
+     },
+     {
+      "speaker": "mimi",
+      "text": "Purr-fectly easy! This block is red like a juicy apple.",
+      "emotion": "happy",
+      "action": "none",
+      "card": "Red"
+     },
+     {
+      "speaker": "finn",
+      "text": "And this one is blue like the sky!",
+      "emotion": "happy",
+      "action": "wave",
+      "card": "Blue"
+     },
+     {
+      "speaker": "mimi",
+      "text": "The last one is yellow like the bright sun.",
+      "emotion": "happy",
+      "action": "none",
+      "card": "Yellow"
+     }
+    ]
+   },
+   {
+    "title": "Rainbow Fun",
+    "setting": "meadow",
+    "present": [
+     "mimi",
+     "finn"
+    ],
+    "props": [],
+    "lines": [
+     {
+      "speaker": "finn",
+      "text": "Red, blue and yellow! I can see colours everywhere!",
+      "emotion": "surprised",
+      "action": "jump"
+     },
+     {
+      "speaker": "mimi",
+      "text": "Look at the green grass and the pink flowers.",
+      "emotion": "happy",
+      "action": "wave"
+     },
+     {
+      "speaker": "finn",
+      "text": "What a colourful world we live in!",
+      "emotion": "happy",
+      "action": "none"
+     },
+     {
+      "speaker": "narrator",
+      "text": "Colours are everywhere when we look. The end!",
+      "emotion": "happy",
+      "action": "none"
+     }
+    ]
+   }
+  ],
+  "youtube": {
+   "description": "Mimi the cat and Finn the fox play a colour naming game with red, blue and yellow blocks.",
+   "tags": [
+    "colours",
+    "colors for kids",
+    "learn colours",
+    "blocks",
+    "preschool"
+   ]
+  }
+ }
+]

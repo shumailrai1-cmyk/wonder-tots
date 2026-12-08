@@ -1,0 +1,30 @@
+name: Check setup
+
+# Verifies your secrets, the Gemini key and that the YouTube login owns "Wonder Tots World".
+# Uploads nothing. Run it first, and again any time something looks wrong.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 1 * * 1"      # weekly: if the YouTube login expires you hear about it (GitHub emails the failure) before an upload is missed
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install PyYAML google-api-python-client google-auth google-auth-httplib2
+      - name: Check
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          UPLOAD_MODE: ${{ vars.UPLOAD_MODE }}
+        run: python tools/check_setup.py

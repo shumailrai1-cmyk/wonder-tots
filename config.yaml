@@ -1,0 +1,65 @@
+# ---- Wonder Tots World: channel-level settings ----
+channel:
+  name: "Wonder Tots World"
+  # The upload is REFUSED if the Google login you authorised owns a channel with a different name.
+  expected_channel_title: "Wonder Tots World"
+  language: "en"
+  category_id: "1"                    # 1 = Film & Animation (ABC/number/colour episodes use 27 = Education)
+  made_for_kids: true                 # sent on every upload (COPPA "Made for Kids")
+  base_tags: ["Wonder Tots World", "kids cartoon", "3D animation for kids", "kids stories",
+              "preschool learning", "funny animals", "cartoon for children"]
+  base_hashtags: ["#WonderTotsWorld", "#KidsCartoon", "#3DAnimation"]
+
+# ---- The two video formats. Rendering cost scales with width*height and frames/step. ----
+formats:
+  short:                              # YouTube Shorts: vertical 9:16
+    width: 720
+    height: 1280
+    fps: 24
+    step: 2                           # animate "on twos" (12 poses/s), blended up to 24 fps
+    samples: 8                        # Cycles samples (denoised)
+    shards: 4                         # parallel GitHub render jobs
+    lines: [12, 16]                   # dialogue lines asked of the story writer
+    scenes: [2, 4]
+    max_present: 2                    # characters on screen at once (portrait is narrow)
+    target_seconds: [20, 45]
+    hard_seconds: [15, 58]            # outside this the video is rejected, never uploaded
+  long:                               # long video: horizontal 16:9
+    width: 1280
+    height: 720
+    fps: 24
+    step: 3                           # 8 poses/s, blended up to 24 fps
+    samples: 8
+    shards: 12
+    lines: [60, 80]
+    scenes: [6, 8]
+    max_present: 3
+    target_seconds: [240, 480]
+    hard_seconds: [180, 540]
+
+# One new video per run. Alternates through this list. A long video needs GEMINI_API_KEY
+# (without it the run makes a Short from the built-in stories instead).
+rotation: [short, long]
+
+story:
+  gemini_model: "gemini-2.5-flash"    # free-tier model id; change here if Google retires it
+  categories:                         # weighted pick per episode
+    story: 3                          # funny animal story with a gentle lesson
+    friendship: 2
+    adventure: 2
+    mystery: 1
+    challenge: 2                      # funny challenges / competitions
+    abc: 1                            # letters, with on-screen letter cards
+    numbers: 1                        # counting, with 3D props on screen
+    colours: 1
+
+interpolate: blend                    # blend = smooth in-betweens (FFmpeg), hold = repeat frames
+
+# ---- Scheduling ----
+schedule:
+  publish_hour_utc: 12                # 17:00 in Pakistan; videos go public at this time
+  min_days_between_videos: 2
+
+# ---- Upload ----
+upload:
+  default_mode: private               # dry | private | schedule   (see README)

@@ -1,0 +1,153 @@
+name: Produce and schedule a kids episode
+
+# Runs every day but only makes a video when the last one is at least 2 days old
+# (config.yaml: schedule.min_days_between_videos), so it never exceeds free quotas.
+# Cron runs use the repository variable UPLOAD_MODE (default "private": uploaded as PRIVATE).
+# Manual runs let you choose the mode; the default is "dry" (nothing uploaded).
+
+on:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: "What to make"
+        type: choice
+        options: [auto, short, long]
+        default: auto
+      mode:
+        description: "dry = build only | private = upload as private | schedule = upload and auto-publish"
+        type: choice
+        options: [dry, private, schedule]
+        default: dry
+
+concurrency:
+  group: produce
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  UPLOAD_MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || vars.UPLOAD_MODE || 'private' }}
+  FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
+  APT_RENDER: ffmpeg fonts-dejavu-core libxi6 libxrender1 libgl1 libxxf86vm1 libxfixes3 libxkbcommon0 libsm6 libegl1
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      go: ${{ steps.p.outputs.go }}
+      kind: ${{ steps.p.outputs.kind }}
+      n: ${{ steps.p.outputs.n }}
+      shards: ${{ steps.p.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install PyYAML
+      - id: p
+        env:
+          KIND: ${{ inputs.kind }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python -m pipeline.run plan
+
+  prep:
+    needs: plan
+    if: needs.plan.outputs.go == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: System packages
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+      - name: Python packages, and Piper TTS in its own virtualenv
+        run: |
+          pip install numpy Pillow PyYAML
+          python -m venv .venv-piper
+          .venv-piper/bin/pip install -q piper-tts
+      - uses: actions/cache@v4
+        with: { path: voices, key: piper-voices-v1 }
+      - name: Story, voices, music, sound effects, subtitles
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PIPER_PYTHON: ${{ github.workspace }}/.venv-piper/bin/python
+          KIND: ${{ needs.plan.outputs.kind }}
+        run: python -m pipeline.run prep --kind "$KIND"
+      - uses: actions/upload-artifact@v4
+        with: { name: prep, path: work, retention-days: 5 }
+
+  render:
+    needs: [plan, prep]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: true
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11", cache: pip }
+      - name: System packages
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq $APT_RENDER
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with: { name: prep, path: work }
+      - name: Render this shard with Blender and encode it to a video segment
+        run: python -m pipeline.run render --kind "${{ needs.plan.outputs.kind }}" --shard "${{ matrix.shard }}/${{ needs.plan.outputs.n }}"
+      - name: Render the thumbnail hero still
+        if: matrix.shard == 0
+        run: python -m pipeline.run thumb --kind "${{ needs.plan.outputs.kind }}"
+      - uses: actions/upload-artifact@v4
+        with: { name: "seg-${{ matrix.shard }}", path: work/segments, retention-days: 5 }
+      - uses: actions/upload-artifact@v4
+        if: matrix.shard == 0
+        with: { name: thumb, path: work/thumb_base.png, retention-days: 5 }
+
+  finish:
+    needs: [plan, render]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: write          # only to commit state/ (episode record + log)
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: System packages
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+      - run: pip install numpy Pillow PyYAML google-api-python-client google-auth google-auth-oauthlib google-auth-httplib2
+      - uses: actions/download-artifact@v4
+        with: { name: prep, path: work }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "seg-*", merge-multiple: true, path: work/segments }
+      - uses: actions/download-artifact@v4
+        with: { name: thumb, path: work }
+      - name: Edit the MP4, thumbnail, metadata, validate, upload
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python -m pipeline.run finish --kind "${{ needs.plan.outputs.kind }}"
+      - name: Commit the episode record (prevents repeats, spaces the schedule)
+        if: always()
+        run: |
+          git config user.name "wonder-tots-bot"
+          git config user.email "wonder-tots-bot@users.noreply.github.com"
+          git add state
+          git diff --cached --quiet || { git commit -m "Update episode state" && git pull --rebase && git push; }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: finished-episode
+          path: |
+            work/final.mp4
+            work/thumbnail.jpg
+            work/metadata.json
+            work/subtitles.srt
+            state/upload_log.jsonl
+          retention-days: 7

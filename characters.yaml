@@ -1,0 +1,51 @@
+# Wonder Tots World - the recurring cast.
+# Looks, voices and personalities are FIXED here so every episode shows the same characters.
+# Stories may only use these ids. Change a value here and it changes in every future episode.
+cast:
+  bobo:
+    name: Bobo
+    species: bear
+    color: "#B5703A"
+    belly: "#F6E7C9"
+    accessory: scarf
+    accessory_color: "#E5383B"
+    scale: 1.12
+    voice: {model: en_US-ryan-medium, pitch: 1.22, speed: 0.97}
+    personality: "Big-hearted, always hungry, a little clumsy. Loves berries and hugs."
+    catchphrase: "Oh, berry bumps!"
+  pip:
+    name: Pip
+    species: bunny
+    color: "#EFE6F5"
+    belly: "#FFFFFF"
+    accessory: flower
+    accessory_color: "#FFD23F"
+    scale: 0.92
+    voice: {model: en_US-amy-medium, pitch: 1.28, speed: 1.04}
+    personality: "Bouncy, curious, asks lots of questions. Gets excited fast."
+    catchphrase: "Hop-hop hooray!"
+  mimi:
+    name: Mimi
+    species: cat
+    color: "#F0A33A"
+    belly: "#FFF1D6"
+    accessory: bow
+    accessory_color: "#FF6FA5"
+    scale: 1.0
+    voice: {model: en_US-amy-medium, pitch: 1.08, speed: 1.0}
+    personality: "Clever and tidy, a little bossy but always kind. Loves puzzles."
+    catchphrase: "Purr-fectly easy!"
+  finn:
+    name: Finn
+    species: fox
+    color: "#D9531E"
+    belly: "#FFF4E0"
+    accessory: glasses
+    accessory_color: "#2F7D6B"
+    scale: 1.0
+    voice: {model: en_US-ryan-medium, pitch: 1.38, speed: 1.02}
+    personality: "Cheeky joker who loves riddles and silly challenges."
+    catchphrase: "Fox-tastic!"
+
+narrator:
+  voice: {model: en_US-lessac-medium, pitch: 1.0, speed: 0.98}
